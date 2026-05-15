@@ -38,4 +38,33 @@ public class ArvoreBinaria {
     public boolean estaVazia() {
         return this.raiz.getConteudo() == null;
     }
+
+    private void preOrdem(No no) {
+        if(no == null) return;
+        System.out.println(no.getConteudo());
+        preOrdem(no.getEsquerda());
+        preOrdem(no.getDireita());
+    }
+
+    private void emOrdem(No no) {
+        if(no == null) return;
+        emOrdem(no.getEsquerda());
+        System.out.println(no.getConteudo());
+        emOrdem(no.getDireita());
+    }
+
+    private void posOrdem(No no) {
+        if(no == null) return;
+        posOrdem(no.getEsquerda());
+        posOrdem(no.getDireita());
+        System.out.println(no.getConteudo());
+    }
+
+    public void exibir(String percurso) {
+        switch (percurso){
+            case("Pre"): preOrdem(this.raiz); break;
+            case("Em"): emOrdem(this.raiz); break;
+            case("Pos"): posOrdem(this.raiz); break;
+        }
+    }
 }
