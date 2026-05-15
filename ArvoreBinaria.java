@@ -80,6 +80,44 @@ public class ArvoreBinaria {
         return atual;
     }
 
+    public void remover(Integer valor) {
+        if (estaVazia()) {
+            System.out.println("Nada para remover, a árvore está vazia!");
+            return;
+        }
+        this.raiz = removerNo(this.raiz, valor);
+    }
+
+    private No removerNo(No atual, Integer valor) {
+        if (atual == null) {
+            System.out.println("Valor " + valor + " não encontrado.");
+            return null;
+        }
+
+        if (valor < atual.getConteudo()) {
+            atual.setEsquerda(removerNo(atual.getEsquerda(), valor));
+        } else if (valor > atual.getConteudo()) {
+            atual.setDireita(removerNo(atual.getDireita(), valor));
+        } else {
+            System.out.println("Nó " + valor + " localizado. Iniciando remoção...");
+            return tratarCasos(atual);
+        }
+        return atual;
+    }
+
+    private No tratarCasos(No noARemover) {
+        if (verificarSeEFolha(noARemover)) return null;
+        if (temApenasUmFilho(noARemover)) return pegarFilhoUnico(noARemover);
+        return removerComDoisFilhos(noARemover);
+    }
+
+    private No removerComDoisFilhos(No n) {
+        No sucessor = buscarMenor(n.getDireita());
+        n.setConteudo(sucessor.getConteudo());
+        n.setDireita(removerNo(n.getDireita(), sucessor.getConteudo()));
+        return n;
+    }
+
     public void exibir(String percurso) {
         switch (percurso){
             case("Pre"): preOrdem(this.raiz); break;
