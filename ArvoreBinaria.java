@@ -88,7 +88,7 @@ public class ArvoreBinaria {
         this.raiz = removerNo(this.raiz, valor);
     }
 
-    private No removerNo(No atual, Integer valor) {
+  private No removerNo(No atual, Integer valor) {
         if (atual == null) {
             System.out.println("Valor " + valor + " não encontrado.");
             return null;
@@ -99,15 +99,23 @@ public class ArvoreBinaria {
         } else if (valor > atual.getConteudo()) {
             atual.setDireita(removerNo(atual.getDireita(), valor));
         } else {
-            System.out.println("Nó " + valor + " localizado. Iniciando remoção...");
             return tratarCasos(atual);
         }
         return atual;
     }
 
     private No tratarCasos(No noARemover) {
-        if (verificarSeEFolha(noARemover)) return null;
-        if (temApenasUmFilho(noARemover)) return pegarFilhoUnico(noARemover);
+        if (verificarSeEFolha(noARemover)) {
+            System.out.println("Removendo nó folha");
+            return null;
+        }
+
+        if (temApenasUmFilho(noARemover)) {
+            System.out.println("Removendo nó com um filho");
+            return pegarFilhoUnico(noARemover);
+        }
+
+        System.out.println("Removendo nó com dois filhos");
         return removerComDoisFilhos(noARemover);
     }
 
