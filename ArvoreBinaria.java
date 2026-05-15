@@ -60,6 +60,26 @@ public class ArvoreBinaria {
         System.out.println(no.getConteudo());
     }
 
+    private boolean verificarSeEFolha(No n) {
+        return n.getEsquerda() == null && n.getDireita() == null;
+    }
+
+    private boolean temApenasUmFilho(No n) {
+        return (n.getEsquerda() == null) != (n.getDireita() == null);
+    }
+
+    private No pegarFilhoUnico(No n) {
+        if (n.getEsquerda() != null) return n.getEsquerda();
+        return n.getDireita();
+    }
+
+    private No buscarMenor(No atual) {
+        while (atual.getEsquerda() != null) {
+            atual = atual.getEsquerda();
+        }
+        return atual;
+    }
+
     public void exibir(String percurso) {
         switch (percurso){
             case("Pre"): preOrdem(this.raiz); break;
